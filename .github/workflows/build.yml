@@ -1,34 +1,26 @@
 name: Build
 
-# main 브랜치에 push 하거나, Actions 탭에서 "Run workflow" 버튼을 누르면 빌드됩니다.
+# main 브랜치에 push 하거나 Actions 탭에서 "Run workflow"를 누르면
+# Windows 설치 파일을 만들어 Releases 에 공개로 올립니다.
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  release:
-    runs-on: ${{ matrix.os }}
-
-    permissions:
-      contents: write
-
-    strategy:
-      fail-fast: false
-      matrix:
-        # Windows만 필요하면 [windows-latest] 로 줄여도 됩니다.
-        os: [windows-latest, macos-latest, ubuntu-latest]
-
+  windows:
+    runs-on: windows-latest
     steps:
-      - name: Check out Git repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
 
-      - name: Set up Node
-        uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: 3.x
 
@@ -37,25 +29,28 @@ jobs:
         shell: bash
 
       - name: Set GitHub ID
+        shell: bash
         run: |
           OWNER="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
           grep -rl YOUR_GITHUB_ID package.json dev-app-update.yml app | xargs sed -i.bak "s/YOUR_GITHUB_ID/$OWNER/g"
           find . -name '*.bak' -not -path './node_modules/*' -delete
           grep -n REMOTE_DISTRO_URL app/assets/js/distromanager.js
-        shell: bash
+          echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
 
       - name: Build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run dist
+        run: npx electron-builder build -w --x64 --publish never
         shell: bash
 
-      - name: Upload installer
-        uses: actions/upload-artifact@v4
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
         with:
-          name: installer-${{ matrix.os }}
-          path: |
+          tag_name: v${{ env.VERSION }}
+          name: 나혼자만레벨업 런처 v${{ env.VERSION }}
+          body: |
+            아래 **SoloLeveling-Launcher-setup-${{ env.VERSION }}.exe** 를 받아 설치하세요.
+            (Windows 보호 창이 뜨면 "추가 정보" → "실행")
+          make_latest: true
+          files: |
             dist/*.exe
-            dist/*.dmg
-            dist/*.AppImage
-          if-no-files-found: ignore
+            dist/*.exe.blockmap
+            dist/latest.yml
