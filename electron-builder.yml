@@ -1,0 +1,53 @@
+appId: 'kr.mcv.sololeveling.launcher'
+productName: '나혼자만레벨업'
+artifactName: 'SoloLeveling-Launcher-setup-${version}.${ext}'
+
+copyright: 'Copyright © 2026 나혼자만레벨업 · Based on Helios Launcher © Daniel Scalzi (MIT)'
+
+asar: true
+compression: 'maximum'
+
+files:
+  - '!{dist,.gitignore,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs}'
+
+extraResources:
+  - 'libraries'
+
+# Windows Configuration
+win: 
+  target: 
+    - target: 'nsis'
+      arch: 'x64'
+
+# Windows Installer Configuration
+nsis:
+  oneClick: false
+  shortcutName: '나혼자만레벨업'
+  createDesktopShortcut: true
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+
+# macOS Configuration
+mac:
+  target:
+    - target: 'dmg'
+      arch:
+        - 'x64'
+        - 'arm64'
+  artifactName: 'SoloLeveling-Launcher-setup-${version}-${arch}.${ext}'
+  category: 'public.app-category.games'
+
+# Linux Configuration
+linux: 
+  target: 'AppImage'
+  maintainer: 'SoloLeveling'
+  vendor: 'SoloLeveling'
+  synopsis: 'SoloLeveling Minecraft Launcher'
+  description: 'Custom launcher for the sololeveling.mcv.kr Minecraft server.'
+  category: 'Game'
+
+
+directories:
+  buildResources: 'build'
+  output: 'dist'

@@ -1,0 +1,20 @@
+# 런처 꾸미기용 문구 (원하는 대로 수정하세요)
+
+[ejs.app]
+title = "나혼자만레벨업"
+
+[ejs.landing]
+mediaGitHubURL = "#"
+mediaXURL = "#"
+mediaInstagramURL = "#"
+mediaYouTubeURL = "#"
+mediaDiscordURL = "#"
+
+[ejs.settings]
+sourceGithubLink = "https://github.com/YOUR_GITHUB_ID/sololeveling-launcher"
+supportLink = "https://github.com/YOUR_GITHUB_ID/sololeveling-launcher/issues"
+
+[ejs.welcome]
+welcomeHeader = "나혼자만레벨업 서버에 오신 것을 환영합니다"
+welcomeDescription = "이 런처 하나로 서버 접속에 필요한 버전, 모드, 설정 파일이 모두 자동으로 설치되고 업데이트됩니다. 마이크로소프트 계정으로 로그인한 뒤 '게임 시작'을 누르면 sololeveling.mcv.kr 서버로 바로 접속할 수 있어요."
+welcomeDescCTA = "몇 번의 클릭이면 모험이 시작됩니다."
