@@ -38,7 +38,7 @@
 | 버튼 등 화면 문구 | `app/assets/lang/ko_KR.toml` |
 | 로고 | `app/assets/images/SealCircle.png`, `LoadingSeal.png`, `build/icon.png` |
 | 로딩 회전 글자 | `app/assets/images/LoadingText.png` |
-| 배경화면 (무작위 8장) | `app/assets/images/backgrounds/0~7.jpg` (1920×1080) |
+| 배경 슬라이드쇼 (8초마다 전환) | `app/assets/images/backgrounds/` 안의 jpg·png·webp·gif 전부 (1920×1080 권장), 속도는 `app/assets/js/scripts/slideshow.js` |
 | 서버 이름, 주소, 램, Forge 버전, 모드 | `sololeveling-launcher-files` 저장소 |
 
 ## 런처 업데이트 배포
